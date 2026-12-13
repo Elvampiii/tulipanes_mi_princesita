@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Día de los Tulipanes — 13 de diciembre</title>
+  <meta name="claude:search" content="Página romántica e interactiva del Día de los Tulipanes, 13 de diciembre. Jardín con tulipanes animados, 13 tarjetas de amor que se voltean, lista de cosas especiales, declaración de amor, corazones al hacer clic, diseño elegante tipo atardecer mágico para regalar a tu pareja.">
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400;1,600&family=Jost:wght@200;300;400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --gold: #e8c97a; --gold2: #f0d898; --cream: #fff8f0;
+      --petal-r1: #d63060; --text-b: #4a1030; --text-s: #9a4060;
+    }
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior: smooth; }
+    body { font-family:'Jost',sans-serif; background:#1a0530; overflow-x:hidden; }
+
+    /* BG */
+    .sky {
+      position:fixed; inset:0; z-index:0;
+      background:linear-gradient(180deg,#140328 0%,#2a0a40 15%,#5a1a5a 32%,#9a3858 48%,#d4604a 62%,#e88850 72%,#f5b878 82%,#fde0b0 92%,#fff0d8 100%);
+    }
+    .stars,.petals-layer{position:fixed;inset:0;pointer-events:none;}
+    .stars{z-index:1;} .petals-layer{z-index:3;}
+    .star{position:absolute;background:white;border-radius:50%;animation:twinkle ease-in-out infinite alternate;}
+    @keyframes twinkle{from{opacity:.1;transform:scale(.7);}to{opacity:.9;transform:scale(1.2);}}
+    .fp{position:absolute;opacity:0;animation:fallPetal linear infinite;}
+    @keyframes fallPetal{
+      0%{opacity:0;transform:translateY(-20px) rotate(0deg);}
+      8%{opacity:.7;} 90%{opacity:.3;}
+      100%{opacity:0;transform:translateY(105vh) rotate(540deg);}
+    }
+
+    /* SCENE */
+    .scene{position:relative;z-index:2;}
+
+    /* HERO */
+    .hero{min-height:100svh;display:flex;flex-direction:column;align-items:center;padding-bottom:40px;}
+    .header{text-align:center;padding:70px 24px 10px;animation:fadeUp 1.4s ease both;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(28px);}to{opacity:1;transform:translateY(0);}}
+    .eyebrow{font-family:'Jost',sans-serif;font-weight:200;font-size:.75rem;letter-spacing:.35em;text-transform:uppercase;color:var(--gold2);margin-bottom:16px;}
+    .main-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(3rem,10vw,6.5rem);line-height:1;color:var(--cream);text-shadow:0 2px 40px rgba(232,201,122,.4);text-wrap:balance;}
+    .main-title em{font-style:italic;font-weight:600;background:linear-gradient(135deg,var(--gold) 0%,#f07090 60%,var(--gold2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;}
+    .subtitle{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.1rem,2.8vw,1.6rem);color:rgba(255,220,180,.88);margin-top:18px;text-wrap:balance;}
+    .ornament{display:flex;align-items:center;justify-content:center;gap:14px;margin:24px auto 0;}
+    .ornament-line{height:1px;width:60px;background:linear-gradient(90deg,transparent,var(--gold));}
+    .ornament-line.r{background:linear-gradient(90deg,var(--gold),transparent);}
+    .ornament-diamond{width:7px;height:7px;background:var(--gold);transform:rotate(45deg);box-shadow:0 0 8px rgba(232,201,122,.6);}
+
+    /* GARDEN */
+    .garden-wrap{position:relative;z-index:8;width:100%;max-width:960px;margin:0 auto;animation:fadeUp 1.4s .5s ease both;}
+    .garden{position:relative;width:100%;height:360px;overflow:visible;}
+    .grass{position:absolute;bottom:0;left:-5%;right:-5%;height:56px;background:linear-gradient(180deg,transparent 0%,rgba(18,60,30,.55) 60%,rgba(10,40,20,.75) 100%);border-radius:50% 50% 0 0/20px 20px 0 0;}
+    .tulip{position:absolute;bottom:0;transform-origin:50% 100%;animation:sway ease-in-out infinite;cursor:pointer;transition:filter .3s;}
+    .tulip:hover{filter:brightness(1.15) drop-shadow(0 0 12px rgba(240,112,144,.55));}
+    @keyframes sway{0%,100%{transform:rotate(var(--sway-base,0deg));}50%{transform:rotate(var(--sway-peak,3deg));}}
+
+    /* SECTIONS */
+    .section{position:relative;z-index:10;padding:70px 20px;display:flex;flex-direction:column;align-items:center;}
+    .section-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(2rem,5vw,3.2rem);color:var(--cream);text-align:center;text-wrap:balance;margin-bottom:10px;text-shadow:0 2px 20px rgba(0,0,0,.3);}
+    .section-title em{font-style:italic;color:var(--gold2);}
+    .section-sub{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.05rem;color:rgba(255,220,180,.65);text-align:center;margin-bottom:40px;}
+
+    /* LOVE LETTER */
+    .card-wrap{position:relative;z-index:10;width:100%;max-width:580px;margin:-10px auto 0;padding:0 20px 70px;animation:fadeUp 1.4s .8s ease both;}
+    .card{background:rgba(255,248,240,.90);backdrop-filter:blur(16px);border-radius:24px;padding:48px 52px;text-align:center;border:1px solid rgba(232,201,122,.35);box-shadow:0 0 0 1px rgba(232,201,122,.12),0 20px 60px rgba(80,8,40,.25),inset 0 1px 0 rgba(255,255,255,.8);}
+    .card-tulip{font-size:2.4rem;display:block;margin-bottom:20px;animation:float 3s ease-in-out infinite;filter:drop-shadow(0 2px 8px rgba(200,50,100,.4));}
+    @keyframes float{0%,100%{transform:translateY(0);}50%{transform:translateY(-6px);}}
+    .card p{font-family:'Cormorant Garamond',serif;font-size:clamp(1.05rem,2.4vw,1.28rem);line-height:1.9;color:var(--text-b);}
+    .card p+p{margin-top:18px;}
+    .card .firma{font-style:italic;font-weight:300;color:var(--text-s);margin-top:28px;font-size:1.1rem;}
+    .card-ornament{display:flex;align-items:center;justify-content:center;gap:10px;margin:22px 0;}
+    .card-ornament-line{flex:1;height:1px;background:linear-gradient(90deg,transparent,rgba(200,80,100,.3));}
+    .card-ornament-line.r{background:linear-gradient(90deg,rgba(200,80,100,.3),transparent);}
+    .card-ornament-dot{width:5px;height:5px;border-radius:50%;background:rgba(200,80,100,.5);}
+
+    /* 13 RAZONES */
+    .reasons-bg{background:rgba(0,0,0,.18);}
+    .reasons-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:12px;width:100%;max-width:740px;}
+    .flip-card{height:138px;perspective:800px;cursor:pointer;}
+    .flip-card-inner{width:100%;height:100%;transform-style:preserve-3d;transition:transform .6s cubic-bezier(.4,0,.2,1);position:relative;}
+    .flip-card.flipped .flip-card-inner{transform:rotateY(180deg);}
+    .flip-card-front,.flip-card-back{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:12px;}
+    .flip-card-front{background:linear-gradient(135deg,rgba(180,30,70,.85),rgba(100,15,50,.9));border:1px solid rgba(232,201,122,.3);box-shadow:0 4px 20px rgba(80,8,40,.3);}
+    .flip-num{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:2.2rem;color:var(--gold2);line-height:1;}
+    .flip-icon{font-size:1.3rem;margin-top:4px;}
+    .flip-hint{font-size:.6rem;letter-spacing:.15em;text-transform:uppercase;color:rgba(255,220,180,.5);margin-top:8px;}
+    .flip-card-back{background:rgba(255,248,240,.95);border:1px solid rgba(232,201,122,.3);transform:rotateY(180deg);box-shadow:0 4px 20px rgba(80,8,40,.2);text-align:center;}
+    .reason-icon{font-size:1.5rem;margin-bottom:6px;}
+    .reason-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:.9rem;line-height:1.4;color:var(--text-b);}
+
+    /* COSAS QUE ME ENCANTAN */
+    .loves-list{width:100%;max-width:580px;display:flex;flex-direction:column;}
+    .love-item{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid rgba(232,201,122,.15);opacity:0;transform:translateX(-20px);transition:opacity .7s ease,transform .7s ease;}
+    .love-item.visible{opacity:1;transform:translateX(0);}
+    .love-item:last-child{border-bottom:none;}
+    .love-num{font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.5rem;color:rgba(232,201,122,.45);min-width:36px;text-align:right;line-height:1.3;}
+    .love-text{font-family:'Cormorant Garamond',serif;font-size:1.12rem;line-height:1.7;color:rgba(255,240,220,.92);}
+    .love-text em{font-style:italic;color:var(--gold2);}
+
+    /* POEM */
+    .poem-box{max-width:520px;text-align:center;padding:40px;background:rgba(255,248,240,.08);border:1px solid rgba(232,201,122,.2);border-radius:20px;backdrop-filter:blur(8px);}
+    .poem-line{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:300;font-size:clamp(1.1rem,2.5vw,1.4rem);line-height:2;color:rgba(255,240,220,.88);}
+    .poem-line+.poem-line{margin-top:0;}
+    .poem-attr{font-family:'Jost',sans-serif;font-weight:200;font-size:.7rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(232,201,122,.45);margin-top:24px;}
+
+    /* FACTS */
+    .facts{position:relative;z-index:10;max-width:680px;margin:0 auto;padding:0 20px 60px;display:flex;flex-wrap:wrap;gap:14px;justify-content:center;}
+    .fact{flex:1 1 160px;background:rgba(255,248,240,.70);backdrop-filter:blur(10px);border:1px solid rgba(232,201,122,.25);border-radius:16px;padding:20px 18px;text-align:center;box-shadow:0 4px 20px rgba(80,8,40,.12);}
+    .fact-num{font-family:'Cormorant Garamond',serif;font-size:2.2rem;font-weight:600;color:var(--petal-r1);display:block;}
+    .fact-label{font-size:.72rem;letter-spacing:.08em;text-transform:uppercase;color:var(--text-s);margin-top:5px;line-height:1.5;}
+
+    /* CLOSING */
+    .closing{position:relative;z-index:10;text-align:center;padding:60px 24px 50px;display:flex;flex-direction:column;align-items:center;gap:20px;}
+    .closing-big{font-family:'Cormorant Garamond',serif;font-weight:300;font-style:italic;font-size:clamp(1.6rem,5vw,3rem);background:linear-gradient(135deg,var(--gold) 0%,#f07090 50%,var(--gold2) 100%);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;text-wrap:balance;line-height:1.3;}
+    .closing-small{font-family:'Jost',sans-serif;font-weight:200;font-size:.8rem;letter-spacing:.25em;text-transform:uppercase;color:rgba(255,220,180,.5);}
+
+    /* MAGIC BTN */
+    .magic-wrap{position:relative;z-index:10;text-align:center;padding-bottom:70px;}
+    .magic-btn{background:linear-gradient(135deg,rgba(180,30,70,.8),rgba(130,20,100,.85));border:1px solid rgba(232,201,122,.5);border-radius:50px;padding:16px 36px;font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.15rem;color:var(--cream);cursor:pointer;transition:transform .2s,box-shadow .3s;box-shadow:0 4px 24px rgba(180,30,70,.4);letter-spacing:.05em;}
+    .magic-btn:hover{transform:scale(1.05);box-shadow:0 8px 32px rgba(232,201,122,.3),0 4px 24px rgba(180,30,70,.5);}
+    .magic-btn:active{transform:scale(.97);}
+
+    /* HEART PARTICLE */
+    .heart-particle{position:fixed;pointer-events:none;z-index:9999;animation:heartFloat 1.5s ease-out forwards;user-select:none;}
+    @keyframes heartFloat{0%{opacity:1;transform:translateY(0) scale(1) rotate(-10deg);}100%{opacity:0;transform:translateY(-90px) scale(.4) rotate(10deg);}}
+
+    /* FOOTER */
+    .footer{position:relative;z-index:10;text-align:center;padding:0 20px 40px;}
+    .footer-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1rem;color:rgba(255,220,180,.45);}
+
+    /* REVEAL */
+    .reveal{opacity:0;transform:translateY(24px);transition:opacity .8s ease,transform .8s ease;}
+    .reveal.visible{opacity:1;transform:translateY(0);}
+
+    @media(max-width:480px){
+      .card{padding:32px 24px;}
+      .reasons-grid{grid-template-columns:repeat(3,1fr);}
+      .flip-card{height:118px;}
+      .poems-grid{grid-template-columns:1fr;}
+    }
+    /* POEMS */
+    .poems-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:20px;width:100%;max-width:780px;}
+    .poem-card{background:rgba(255,248,240,.07);border:1px solid rgba(232,201,122,.22);border-radius:20px;padding:36px 28px;backdrop-filter:blur(8px);position:relative;overflow:hidden;transition:border-color .3s;}
+    .poem-card:hover{border-color:rgba(232,201,122,.45);}
+    .poem-card::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,rgba(232,201,122,.5),transparent);}
+    .poem-num{font-family:'Cormorant Garamond',serif;font-size:1.5rem;font-weight:300;color:rgba(232,201,122,.4);display:block;margin-bottom:20px;letter-spacing:.15em;}
+    .poem-body p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:1.07rem;line-height:1.9;color:rgba(255,240,220,.9);}
+    .poem-body p+p{margin-top:16px;padding-top:16px;border-top:1px solid rgba(232,201,122,.1);}
+    /* PHRASES */
+    .phrases-section{background:rgba(0,0,0,.14);}
+    .phrases-list{width:100%;max-width:600px;display:flex;flex-direction:column;gap:32px;}
+    .phrase-item{display:flex;gap:16px;align-items:flex-start;}
+    .phrase-mark{font-family:'Cormorant Garamond',serif;font-size:3.4rem;line-height:.85;color:rgba(232,201,122,.28);flex-shrink:0;margin-top:-2px;}
+    .phrase-item p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(1.1rem,2.5vw,1.35rem);line-height:1.78;color:rgba(255,240,220,.93);}
+    /* PROUD */
+    .proud-section{background:linear-gradient(180deg,rgba(180,30,70,.05) 0%,rgba(100,10,40,.08) 100%);}
+    .proud-list{width:100%;max-width:620px;display:flex;flex-direction:column;}
+    .proud-item{display:flex;align-items:flex-start;gap:16px;padding:18px 0;border-bottom:1px solid rgba(232,201,122,.12);}
+    .proud-item:last-child{border-bottom:none;}
+    .proud-emoji{font-size:1.4rem;flex-shrink:0;margin-top:2px;}
+    .proud-text{font-family:'Cormorant Garamond',serif;font-size:1.12rem;line-height:1.72;color:rgba(255,240,220,.92);}
+    /* MUSIC */
+    #music-btn{position:fixed;bottom:1.6rem;left:1.6rem;width:46px;height:46px;background:rgba(232,201,122,.1);border:1px solid rgba(232,201,122,.3);border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;font-size:1.1rem;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);z-index:9000;transition:all .3s;user-select:none;-webkit-tap-highlight-color:transparent;}
+    #music-btn:hover{background:rgba(232,201,122,.22);transform:scale(1.08);}
+    #music-btn.playing{animation:mPulse 1.8s ease-in-out infinite;}
+    @keyframes mPulse{0%,100%{box-shadow:0 0 0 0 rgba(232,201,122,.5);}60%{box-shadow:0 0 0 12px rgba(232,201,122,0);}}
+  </style>
+</head>
+<body>
+
+<div class="sky"></div>
+<div class="stars" id="stars"></div>
+<div class="petals-layer" id="petalsLayer"></div>
+
+<div class="scene">
+
+  <!-- HERO -->
+  <section class="hero">
+    <header class="header">
+      <p class="eyebrow">✦ 13 de diciembre · 2026 ✦</p>
+      <h1 class="main-title">Día de los<br><em>Tulipanes</em></h1>
+      <p class="subtitle">Para ti, mi <span style="color:var(--gold2);font-style:normal;">lechuzina linda</span>, que eres mi flor favorita.</p>
+      <div class="ornament">
+        <div class="ornament-line"></div>
+        <div class="ornament-diamond"></div>
+        <div class="ornament-line r"></div>
+      </div>
+    </header>
+    <div class="garden-wrap">
+      <div class="garden" id="garden"></div>
+    </div>
+  </section>
+
+  <!-- LOVE LETTER -->
+  <div class="card-wrap">
+    <div class="card">
+      <span class="card-tulip">🌷</span>
+      <p>Hoy el mundo celebra los tulipanes, pero yo celebro algo más: el día que tú existes en él. Cada pétalo que se abre recuerda la forma en que sonríes cuando no sabes que te miro.</p>
+      <div class="card-ornament">
+        <div class="card-ornament-line"></div>
+        <div class="card-ornament-dot"></div>
+        <div class="card-ornament-dot"></div>
+        <div class="card-ornament-dot"></div>
+        <div class="card-ornament-line r"></div>
+      </div>
+      <p>Los tulipanes duran días.<br>Tú y yo, toda la vida.</p>
+      <p class="firma">Con todo mi amor, hoy y siempre. 💕</p>
+    </div>
+  </div>
+
+  <!-- 13 RAZONES -->
+  <section class="section reasons-bg reveal" id="reasons">
+    <h2 class="section-title"><em>13</em> razones para amar a <em>Lisbeth</em></h2>
+    <p class="section-sub">Toca cada tarjeta para descubrirlas 🌷</p>
+    <div class="reasons-grid" id="reasonsGrid"></div>
+  </section>
+
+  <!-- COSAS QUE ME ENCANTAN -->
+  <section class="section reveal" id="loves">
+    <h2 class="section-title">Cosas que me <em>encantan</em> de ti</h2>
+    <p class="section-sub">Las que nunca te termino de decir...</p>
+    <div class="loves-list" id="lovesList"></div>
+  </section>
+
+  <!-- POEMAS -->
+  <section class="section reveal" style="padding-top:30px;">
+    <h2 class="section-title">Poemas <em>para ti</em></h2>
+    <p class="section-sub">escritos desde el corazón, solo para ti</p>
+    <div class="poems-grid">
+      <div class="poem-card">
+        <span class="poem-num">I</span>
+        <div class="poem-body">
+          <p>Eres el tipo de persona<br>que hace que el mundo<br>sea un lugar mejor<br>solo por existir en él.</p>
+          <p>No todo el mundo lo ve, mi minion.<br>Pero yo sí, cada día.</p>
+        </div>
+      </div>
+      <div class="poem-card">
+        <span class="poem-num">II</span>
+        <div class="poem-body">
+          <p>Hay una fuerza en ti<br>que tú no siempre ves,<br>pero que yo contemplo<br>cada mañana<br>y me deja sin palabras.</p>
+          <p>Ojalá pudieras verte<br>con mis ojos, mi vida entera,<br>aunque sea un momento.</p>
+        </div>
+      </div>
+      <div class="poem-card">
+        <span class="poem-num">III</span>
+        <div class="poem-body">
+          <p>No sé cómo haces lo que haces,<br>mi princesa preciosa — cargar tanto<br>y seguir brillando,<br>seguir dando, seguir siendo tú.</p>
+          <p>Eso es lo más hermoso<br>que he visto jamás.</p>
+        </div>
+      </div>
+      <div class="poem-card">
+        <span class="poem-num">IV</span>
+        <div class="poem-body">
+          <p>Mi niña hermosa,<br>no sé qué hice bien<br>para merecer quererte,<br>pero lo haría mil veces más<br>si fuera necesario.</p>
+          <p>Eres mi luna, mi calma,<br>mi lugar favorito<br>en el mundo entero.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FRASES -->
+  <section class="section phrases-section reveal">
+    <h2 class="section-title">Lo que quiero <em>que sepas</em></h2>
+    <p class="section-sub">porque no siempre encuentro las palabras...</p>
+    <div class="phrases-list">
+      <div class="phrase-item">
+        <span class="phrase-mark">❝</span>
+        <p>Eres más valiente de lo que crees, más fuerte de lo que parece, y más amada de lo que imaginas.</p>
+      </div>
+      <div class="phrase-item">
+        <span class="phrase-mark">❝</span>
+        <p>Me gusta la persona que soy cuando estoy contigo.</p>
+      </div>
+      <div class="phrase-item">
+        <span class="phrase-mark">❝</span>
+        <p>El mundo es mejor contigo en él. Eso no es un cumplido — es una verdad.</p>
+      </div>
+      <div class="phrase-item">
+        <span class="phrase-mark">❝</span>
+        <p>Eres extraordinaria en lo ordinario, y eso es lo más raro y lo más bonito que existe.</p>
+      </div>
+      <div class="phrase-item">
+        <span class="phrase-mark">❝</span>
+        <p>Que sigas siendo tú, mi amorcito — curiosa, tierna, real — es el regalo más grande que me das cada día.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ORGULLOSO -->
+  <section class="section proud-section reveal">
+    <h2 class="section-title">Estoy tan <em>orgulloso</em> de ti, <em>Lisbeth</em></h2>
+    <p class="section-sub">y quiero que lo sepas siempre 🌷</p>
+    <div class="proud-list">
+      <div class="proud-item"><span class="proud-emoji">🌟</span><p class="proud-text">Estoy orgulloso de cada versión tuya — la que lucha, la que sonríe, la que duda, la que sigue de todas formas.</p></div>
+      <div class="proud-item"><span class="proud-emoji">💪</span><p class="proud-text">Me llena de orgullo la forma en que enfrentas lo difícil sin perder tu ternura. Eso no lo hace cualquiera.</p></div>
+      <div class="proud-item"><span class="proud-emoji">🌱</span><p class="proud-text">Te admiro porque nunca dejas de crecer, aunque crecer a veces duela. Esa valentía me inspira.</p></div>
+      <div class="proud-item"><span class="proud-emoji">✨</span><p class="proud-text">La forma en que amas a los demás — con tanta generosidad — me recuerda, cada día, por qué te elegí.</p></div>
+      <div class="proud-item"><span class="proud-emoji">🦋</span><p class="proud-text">Me enorgullece que seas tan auténtica — que no finjas, que no pretendas, que seas tú sin disculpas.</p></div>
+      <div class="proud-item"><span class="proud-emoji">💫</span><p class="proud-text">Eres la persona más admirable que conozco, mi lechuzina linda, y tengo la suerte de llamarte mía.</p></div>
+      <div class="proud-item"><span class="proud-emoji">🌷</span><p class="proud-text">Verte convertirte en quien eres me ha dado las mejores páginas de mi historia. Gracias por dejarme estar.</p></div>
+    </div>
+  </section>
+
+  <!-- FACTS -->
+  <div class="facts reveal">
+    <div class="fact">
+      <span class="fact-num">+3,000</span>
+      <span class="fact-label">variedades de tulipán en el mundo</span>
+    </div>
+    <div class="fact">
+      <span class="fact-num">1</span>
+      <span class="fact-label">persona que hace que todo valga la pena</span>
+    </div>
+    <div class="fact">
+      <span class="fact-num">∞</span>
+      <span class="fact-label">razones para quererte</span>
+    </div>
+  </div>
+
+  <!-- CLOSING -->
+  <div class="closing reveal">
+    <p class="closing-big">"Eres la cosa más bonita<br>que ha pasado en mi vida,<br>mi niña chiquita hermosa."</p>
+    <div class="ornament">
+      <div class="ornament-line"></div>
+      <div class="ornament-diamond"></div>
+      <div class="ornament-line r"></div>
+    </div>
+    <p class="closing-small">13 de diciembre · día de los tulipanes · 2026</p>
+  </div>
+
+  <!-- MAGIC -->
+  <div class="magic-wrap reveal">
+    <button class="magic-btn" id="magicBtn">🌷 Presiona para magia</button>
+  </div>
+
+  <footer class="footer">
+    <p class="footer-text">Hecho con todo el amor del mundo · para ti, <em>Lisbeth</em> · siempre 🌷</p>
+  </footer>
+
+</div>
+
+<!-- MUSIC BUTTON -->
+<div id="music-btn" title="Música">🎵</div>
+
+<script>
+/* STARS */
+const starsEl=document.getElementById('stars');
+for(let i=0;i<90;i++){
+  const s=document.createElement('div'); s.className='star';
+  const sz=Math.random()*2.5+.5;
+  Object.assign(s.style,{left:Math.random()*100+'%',top:Math.random()*65+'%',width:sz+'px',height:sz+'px',animationDuration:(1.5+Math.random()*3)+'s',animationDelay:(Math.random()*4)+'s',opacity:Math.random()*.4});
+  starsEl.appendChild(s);
+}
+
+/* TULIP BUILDER */
+function uid(){return Math.random().toString(36).slice(2);}
+function makeTulip(w,h,pal,v,ld){
+  const id=uid(),cx=w*.5,stemBot=h,headTop=h*.52,cupMid=h*.30,ls=ld==='L'?-1:1;
+  const[c0,c1,c2]=pal;
+  const P=(rx,ry,rot,cx2,cy2,op)=>`<ellipse cx="${cx+cx2}" cy="${cy2}" rx="${rx}" ry="${ry}" fill="url(#g${id})" opacity="${op}" transform="rotate(${rot},${cx+cx2},${cy2})"/>`;
+  const oRx=w*.19,oRy=h*.28,iRx=w*.12,iRy=h*.20;
+  const petals=v===0
+    ?`${P(oRx,oRy,-20,-w*.14,cupMid,.9)}${P(oRx,oRy,20,w*.14,cupMid,.9)}${P(oRx*.9,oRy*1.05,-8,-w*.06,cupMid*.95,.85)}${P(oRx*.9,oRy*1.05,8,w*.06,cupMid*.95,.85)}${P(iRx,iRy,0,0,cupMid*.85,.75)}`
+    :v===1
+    ?`${P(oRx*1.1,oRy*.95,-24,-w*.16,cupMid,.9)}${P(oRx*1.1,oRy*.95,24,w*.16,cupMid,.9)}${P(oRx,oRy,0,0,cupMid*.92,.88)}${P(iRx,iRy,0,0,cupMid*.78,.7)}`
+    :`${P(oRx*.95,oRy,-28,-w*.17,cupMid,.88)}${P(oRx*.95,oRy,28,w*.17,cupMid,.88)}${P(oRx,oRy*1.1,-10,-w*.07,cupMid*.93,.85)}${P(oRx,oRy*1.1,10,w*.07,cupMid*.93,.85)}${P(iRx*1.1,iRy,0,0,cupMid*.80,.72)}`;
+  return `<svg width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" xmlns="http://www.w3.org/2000/svg">
+  <defs><radialGradient id="g${id}" cx="40%" cy="35%" r="62%">
+    <stop offset="0%" stop-color="${c1}"/><stop offset="45%" stop-color="${c0}"/><stop offset="100%" stop-color="${c2}"/>
+  </radialGradient></defs>
+  <path d="M${cx},${stemBot} C${cx+ls*3},${h*.75} ${cx-ls*2},${headTop*1.1} ${cx},${headTop}" stroke="#1e5c38" stroke-width="${Math.max(2.5,w*.065)}" fill="none" stroke-linecap="round"/>
+  <path d="M${cx+ls*w*.04},${h*.72} Q${cx+ls*w*.52},${h*.52} ${cx+ls*w*.38},${h*.42}" stroke="#2a7a4a" stroke-width="${Math.max(2,w*.05)}" fill="none" stroke-linecap="round"/>
+  ${petals}
+  <ellipse cx="${cx}" cy="${cupMid*.68}" rx="${iRx*.55}" ry="${iRy*.45}" fill="${c1}" opacity=".38"/>
+</svg>`;
+}
+const PAL=[
+  ['#d63060','#f07090','#8a1535'],['#e83878','#f890b0','#a0204a'],
+  ['#c03090','#e070c0','#780060'],['#9030b0','#c070e0','#581080'],
+  ['#d84020','#f07050','#902010'],['#e09020','#f8c060','#a06010'],
+  ['#b02868','#e06898','#703040'],['#c05080','#e090b0','#803060'],
+];
+const configs=[
+  [2,40,170,6,0,'R',1,3.5,3.9,0,2],[7,32,140,0,1,'L',-1,-3,4.3,.5,3],
+  [12,46,190,4,2,'R',.5,3,3.6,1,2],[17,36,152,2,0,'L',-.5,-3.5,4.7,.2,3],
+  [22,52,210,0,1,'R',1,3.8,3.3,.8,4],[27,38,158,7,2,'L',-.8,-3.2,4.5,.4,3],
+  [32,44,180,3,0,'R',.8,3.4,3.7,1.2,4],[37,34,145,5,1,'L',-1,-3,4.2,.1,3],
+  [42,54,220,1,2,'R',1.2,4,3.4,.6,5],[47,38,160,6,0,'L',-.6,-3.2,4.6,.9,3],
+  [52,48,195,4,1,'R',.9,3.6,3.5,.3,4],[57,36,148,2,2,'L',-.7,-3,4.4,.7,3],
+  [62,50,205,0,0,'R',1.1,3.9,3.8,1.1,4],[67,40,162,7,1,'L',-.9,-3.5,4.1,.2,3],
+  [72,44,178,3,2,'R',.7,3.3,3.6,.8,4],[77,34,143,5,0,'L',-.5,-2.8,4.8,.4,3],
+  [82,48,192,1,1,'R',1,3.7,3.4,1,4],[87,38,155,6,2,'L',-.8,-3.3,4.3,.5,3],
+  [92,42,170,4,0,'R',.8,3.5,3.8,.2,2],[97,32,136,0,1,'L',-.6,-2.9,4.5,.9,2],
+];
+const garden=document.getElementById('garden');
+configs.forEach(([lp,w,h,pi,v,ld,sb,sp,dur,del,zi])=>{
+  const d=document.createElement('div'); d.className='tulip';
+  d.style.cssText=`left:${lp}%;width:${w}px;--sway-base:${sb}deg;--sway-peak:${sp}deg;animation-duration:${dur}s;animation-delay:${del}s;z-index:${zi};`;
+  d.innerHTML=makeTulip(w,h,PAL[pi],v,ld);
+  d.addEventListener('click',e=>spawnHearts(e.clientX,e.clientY,8));
+  garden.appendChild(d);
+});
+const grass=document.createElement('div'); grass.className='grass'; garden.appendChild(grass);
+
+/* PETALS */
+const layer=document.getElementById('petalsLayer');
+const pCols=['rgba(214,48,96,.75)','rgba(240,96,144,.65)','rgba(200,48,128,.70)','rgba(232,201,122,.60)','rgba(248,144,176,.70)','rgba(142,63,168,.60)','rgba(248,192,96,.65)','rgba(255,160,184,.70)'];
+for(let i=0;i<28;i++){
+  const p=document.createElement('div'); p.className='fp';
+  const sz=7+Math.random()*11;
+  p.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz*1.5}px;background:${pCols[i%pCols.length]};border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;transform:rotate(${-20+Math.random()*40}deg);animation-duration:${9+Math.random()*14}s;animation-delay:${Math.random()*18}s;`;
+  layer.appendChild(p);
+}
+
+/* 13 RAZONES */
+const reasons=[
+  ['🌷','Porque cuando estás cerca no necesito nada más en el mundo'],
+  ['💕','Porque tu voz es mi canción favorita, aunque no lo sepas'],
+  ['🌸','Porque eres mi Lissy hermosa y solo tú sabes lo que eso significa para mí'],
+  ['✨','Porque cuando sonríes se me olvida todo lo que me preocupaba'],
+  ['💖','Porque me enseñaste que el amor puede ser suave, bonito y real'],
+  ['🌸','Porque quiero despertar a tu lado todos los días de mi vida'],
+  ['🦋','Porque pienso en ti sin razón y eso solo me pone más feliz'],
+  ['💫','Porque contigo siento que mi corazón por fin sabe para qué late'],
+  ['🌹','Porque en tus ojos encontré el único hogar que quiero tener'],
+  ['💞','Porque me haces sentir que soy suficiente, y eso vale todo'],
+  ['🌺','Porque contigo hasta los días grises se ven bonitos'],
+  ['🥀','Porque te elegiría en cada vida que me toque vivir'],
+  ['🌷','Porque eres mi minion, mi lechuzina linda, mi amorcito, mi luna, mi vida entera — porque eres tú, Lisbeth, y eso lo es todo'],
+];
+const grid=document.getElementById('reasonsGrid');
+reasons.forEach(([icon,text],i)=>{
+  const card=document.createElement('div'); card.className='flip-card';
+  card.innerHTML=`<div class="flip-card-inner">
+    <div class="flip-card-front">
+      <span class="flip-num">${i+1}</span>
+      <span class="flip-icon">${icon}</span>
+      <span class="flip-hint">toca ✦</span>
+    </div>
+    <div class="flip-card-back">
+      <span class="reason-icon">${icon}</span>
+      <span class="reason-text">${text}</span>
+    </div>
+  </div>`;
+  card.addEventListener('click',()=>{
+    card.classList.toggle('flipped');
+    const r=card.getBoundingClientRect();
+    spawnHearts(r.left+r.width/2,r.top+r.height/2,5);
+  });
+  grid.appendChild(card);
+});
+
+/* COSAS QUE ME ENCANTAN */
+const loves=[
+  'La forma en que tus ojos brillan cuando algo te emociona.',
+  'Tu risa — esa que llega de verdad y no puedes controlar.',
+  'Que siempre encuentras la manera de hacerme sonreír.',
+  'Cómo te ves cuando estás concentrada en algo que te gusta.',
+  'La forma en que cuidas a las personas que amas.',
+  'Que sin proponértelo, iluminas cualquier lugar donde estás.',
+  'Que estás aquí, hoy, siendo tú — y eso lo es todo.',
+];
+const lovesList=document.getElementById('lovesList');
+loves.forEach((text,i)=>{
+  const item=document.createElement('div'); item.className='love-item';
+  item.innerHTML=`<span class="love-num">${String(i+1).padStart(2,'0')}</span><p class="love-text">${text}</p>`;
+  lovesList.appendChild(item);
+});
+
+/* HEARTS */
+const heartEmojis=['💕','💗','💖','🌷','✨','💓','🌸','💞'];
+function spawnHearts(x,y,count=5){
+  for(let i=0;i<count;i++){
+    const h=document.createElement('div'); h.className='heart-particle';
+    h.textContent=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];
+    h.style.cssText=`left:${x+(Math.random()-.5)*50}px;top:${y}px;animation-delay:${i*.08}s;font-size:${.9+Math.random()*.9}rem;`;
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),1800);
+  }
+}
+document.addEventListener('click',e=>{
+  if(!e.target.closest('.flip-card')&&!e.target.closest('.magic-btn')&&!e.target.closest('.tulip')&&!e.target.closest('#music-btn'))
+    spawnHearts(e.clientX,e.clientY,3);
+});
+
+/* MAGIC */
+document.getElementById('magicBtn').addEventListener('click',()=>{
+  for(let i=0;i<50;i++) setTimeout(()=>spawnHearts(Math.random()*window.innerWidth,Math.random()*window.innerHeight*.85,1),i*55);
+  for(let i=0;i<16;i++){
+    const p=document.createElement('div'); p.className='fp';
+    const sz=10+Math.random()*14;
+    const c=['rgba(214,48,96,.9)','rgba(240,96,144,.9)','rgba(232,201,122,.9)','rgba(248,144,176,.9)'][Math.floor(Math.random()*4)];
+    p.style.cssText=`left:${Math.random()*100}%;width:${sz}px;height:${sz*1.5}px;background:${c};border-radius:50% 50% 50% 50% / 55% 55% 45% 45%;animation-duration:3s;animation-delay:${Math.random()*.5}s;`;
+    layer.appendChild(p); setTimeout(()=>p.remove(),4500);
+  }
+});
+
+/* SCROLL REVEAL */
+const obs=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting)e.target.classList.add('visible');}),{threshold:.1});
+document.querySelectorAll('.reveal').forEach(el=>obs.observe(el));
+
+const loveObs=new IntersectionObserver(entries=>entries.forEach(e=>{
+  if(e.isIntersecting) e.target.querySelectorAll('.love-item').forEach((item,i)=>setTimeout(()=>item.classList.add('visible'),i*130));
+}),{threshold:.08});
+document.getElementById('loves') && loveObs.observe(document.getElementById('loves'));
+
+/* MUSIC */
+const songs=['cancion1.mp3','cancion2.mp3','cancion3.mp3','cancion4.mp3','cancion5.mp3',
+  'cancion6.mp3','cancion7.mp3','cancion8.mp3','cancion9.mp3','cancion10.mp3'];
+for(let i=songs.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[songs[i],songs[j]]=[songs[j],songs[i]];}
+let songIdx=0,musicOn=false;
+const aud=new Audio();aud.volume=.65;
+aud.addEventListener('ended',()=>{songIdx=(songIdx+1)%songs.length;aud.src=songs[songIdx];aud.play();});
+const mBtn=document.getElementById('music-btn');
+function startMusic(){
+  if(musicOn)return;
+  musicOn=true;aud.src=songs[songIdx];
+  aud.play().then(()=>mBtn.classList.add('playing')).catch(()=>{musicOn=false;});
+}
+function togglePlay(){
+  if(!musicOn){startMusic();return;}
+  if(aud.paused){aud.play();mBtn.classList.add('playing');}
+  else{aud.pause();mBtn.classList.remove('playing');}
+}
+mBtn.addEventListener('click',e=>{e.stopPropagation();togglePlay();});
+document.addEventListener('click',function ao(e){
+  if(!e.target.closest('#music-btn')){startMusic();document.removeEventListener('click',ao);}
+});
+</script>
+</body>
+</html>
